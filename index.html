@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>國立中正大學推薦函</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 30mm 20mm 20mm 20mm;
+        }
+        body {
+            font-family: "SimSun", "Kai Ti", "Heiti SC", serif;
+            margin: 0;
+            padding: 40px;
+            font-size: 16px;
+            line-height: 1.6;
+            background: #f5f5f5;
+            color: black;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .a4-container {
+            width: 210mm;
+            min-height: 297mm;
+            background: white;
+            border: 2px solid #ccc;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20mm;
+            box-sizing: border-box;
+        }
+        .title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .description {
+            font-size: 16px;
+            margin: 15px 0;
+            text-align: justify;
+        }
+        .section {
+            margin: 15px 0;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        .section-number {
+            display: inline-block;
+            width: 20px;
+            font-weight: bold;
+        }
+        .form-row {
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .underline {
+            border-bottom: 1px solid #000;
+            display: inline-block;
+            min-width: 200px;
+            height: 20px;
+            margin: 0 5px;
+        }
+        .short-underline { min-width: 100px; }
+        .medium-underline { min-width: 150px; }
+        .long-underline { min-width: 300px; }
+        .xlong-underline { min-width: 400px; }
+
+        .checkbox-group { margin: 5px 0; }
+        .checkbox-label { margin-right: 15px; }
+        input[type="checkbox"] { width: 15px; height: 15px; margin-right: 8px; }
+
+        .flow-editor {
+            display: block;
+            width: 100%;
+            min-height: 120px;
+            padding: 2px 0;
+            margin: 10px 0 0;
+            font-family: inherit;
+            font-size: inherit;
+            line-height: 1.6;
+            background: transparent;
+            border: none;
+            outline: none;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .flow-editor:empty:before {
+            content: "請在此填寫其他補充說明...(不限行數，內容會自動延伸)";
+            color: #999;
+        }
+
+        .date-section { text-align: right; margin-top: 30px; }
+        .date-boxes { display: inline-block; margin: 0 5px; }
+        .date-box {
+            width: 25px; height: 20px; border: 1px solid #000;
+            display: inline-block; text-align: center; margin: 0 2px;
+        }
+
+        @media print {
+            body {
+                margin: 0;
+                padding: 0;
+                background: white;
+                display: block;
+            }
+            .a4-container {
+                border: none;
+                box-shadow: none;
+                margin: 0;
+                padding: 15mm;
+                width: auto;
+                min-height: auto;
+            }
+            .download-buttons { display: none !important; }
+            .credit-note { display: none !important; } /* 預設列印時不顯示標示 */
+            .section { break-inside: avoid; page-break-inside: avoid; }
+        }
+
+        input[type="text"] {
+            border: none;
+            border-bottom: 1px solid #000;
+            background: transparent;
+            font-family: inherit;
+            font-size: inherit;
+            padding: 2px 5px;
+            outline: none;
+        }
+
+        .download-buttons {
+            position: fixed; top: 20px; right: 20px; z-index: 1000;
+        }
+        .download-btn {
+            background: #007bff; color: white; border: none; padding: 10px 20px;
+            border-radius: 5px; cursor: pointer; font-size: 14px; margin-left: 10px;
+        }
+        .print-btn { background: #28a745; }
+        .download-btn:hover { opacity: 0.9; }
+
+        /* 新增的製作標示樣式 */
+        .credit-note {
+            position: fixed;
+            right: 20px;
+            top: 70px;              /* 放在按鈕區塊下方 */
+            z-index: 999;
+            color: #555;
+            font-size: 13px;
+            background: rgba(255,255,255,0.9);
+            padding: 6px 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="a4-container">
+        <div class="title">國立中正大學 115 學年度碩士班甄試招生推薦函</div>
+
+        <div class="description">
+            <strong>說明</strong>：本推薦函之目的，係協助本校碩士班甄試招生甄試委員瞭解報考人過去求學、研究或工作之狀況。您的寶貴意見將作為甄試的重要參考。此項資料列為機密，不對外公開。
+        </div>
+
+        <div class="section">
+            <span class="section-number">一</span>、推薦人姓名：<input type="text" class="underline medium-underline" placeholder="">
+            <span style="margin-left: 50px;">聯絡電話：<input type="text" class="underline short-underline" placeholder=""></span>
+
+            <div class="form-row" style="margin-top: 10px; margin-left:40px;">
+                服務單位：<input type="text" class="underline medium-underline" placeholder="">
+                <span style="margin-left: 80px;">職稱：<input type="text" class="underline medium-underline" placeholder=""></span>
+            </div>
+
+            <div class="form-row" style="margin-left:40px;">
+                通訊地址：
+                <input type="text" class="underline long-underline" placeholder="">
+            </div>
+        </div>
+
+        <div class="section">
+            <span class="section-number">二</span>、您與報考人之關係：
+            <div class="checkbox-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="relationship" value="teacher"> 任課教師(科目 <input type="text" class="underline xlong-underline" placeholder="">)
+                </label>
+            </div>
+            <div class="checkbox-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="relationship" value="supervisor"> 工作主管(單位 <input type="text" class="underline medium-underline" placeholder="">)
+                </label>
+            </div>
+            <div class="checkbox-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="relationship" value="other"> 其他：<input type="text" class="underline medium-underline" placeholder="">
+                </label>
+            </div>
+        </div>
+
+        <div class="section">
+            <span class="section-number">三</span>、報考人在學期間，您認為其一般學業成績在班上：
+            <div class="checkbox-group">
+                <label class="checkbox-label"><input type="checkbox" name="grade" value="top10"> 10％以內</label>
+                <label class="checkbox-label"><input type="checkbox" name="grade" value="10-25"> 10％∼25％之間</label>
+                <label class="checkbox-label"><input type="checkbox" name="grade" value="25-50"> 25％∼50％之間</label>
+                <label class="checkbox-label"><input type="checkbox" name="grade" value="after50"> 50％以後</label>
+            </div>
+        </div>
+
+        <div class="section">
+            <span class="section-number">四</span>、報考人擬研讀碩士學位，您認為他對基本課程的準備及認識如何？
+            <div class="checkbox-group">
+                <label class="checkbox-label"><input type="checkbox" name="preparation" value="excellent"> 紮實深入</label>
+                <label class="checkbox-label"><input type="checkbox" name="preparation" value="good"> 良好</label>
+                <label class="checkbox-label"><input type="checkbox" name="preparation" value="fair"> 尚可</label>
+                <label class="checkbox-label"><input type="checkbox" name="preparation" value="improve"> 有待加強</label>
+            </div>
+        </div>
+
+        <div class="section">
+            <span class="section-number">五</span>、報考人的求學精神或工作態度如何？
+            <div class="checkbox-group">
+                <label class="checkbox-label"><input type="checkbox" name="attitude" value="proactive"> 自動自發</label>
+                <label class="checkbox-label"><input type="checkbox" name="attitude" value="serious"> 認真嚴謹</label>
+                <label class="checkbox-label"><input type="checkbox" name="attitude" value="good"> 良好</label>
+                <label class="checkbox-label"><input type="checkbox" name="attitude" value="fair"> 尚可</label>
+                <label class="checkbox-label"><input type="checkbox" name="attitude" value="passive"> 被動</label>
+                <label class="checkbox-label"><input type="checkbox" name="attitude" value="careless"> 敷衍散漫</label>
+            </div>
+        </div>
+
+        <div class="section">
+            <span class="section-number">六</span>、報考人擬研讀碩士學位，您認為他在欲就讀學科領域的研究潛力如何？
+            <div class="checkbox-group">
+                <label class="checkbox-label"><input type="checkbox" name="potential" value="outstanding"> 非常傑出</label>
+                <label class="checkbox-label"><input type="checkbox" name="potential" value="good"> 良好</label>
+                <label class="checkbox-label"><input type="checkbox" name="potential" value="fair"> 尚可</label>
+                <label class="checkbox-label"><input type="checkbox" name="potential" value="poor"> 不甚理想</label>
+            </div>
+        </div>
+
+        <div class="section">
+            <span class="section-number">七</span>、其他補充說明：
+            <div id="notes" class="flow-editor" contenteditable="true"></div>
+        </div>
+
+        <div class="section">
+            <span class="section-number">八</span>、您對報考人的推薦意願如何？
+            <div class="checkbox-group">
+                <label class="checkbox-label"><input type="checkbox" name="recommendation" value="highly"> 極力推薦</label>
+                <label class="checkbox-label"><input type="checkbox" name="recommendation" value="recommend"> 推薦</label>
+                <label class="checkbox-label"><input type="checkbox" name="recommendation" value="reluctant"> 勉予推薦</label>
+                <label class="checkbox-label"><input type="checkbox" name="recommendation" value="not"> 不推薦</label>
+            </div>
+        </div>
+
+        <div class="date-section">
+            日期：
+            <div class="date-boxes">
+                <input type="text" class="date-box" maxlength="4" placeholder="年">年
+                <input type="text" class="date-box" maxlength="2" placeholder="月">月
+                <input type="text" class="date-box" maxlength="2" placeholder="日">日
+            </div>
+        </div>
+    </div>
+
+    <div class="download-buttons">
+        <button class="download-btn" onclick="downloadPDF()">下載PDF</button>
+        <button class="download-btn print-btn" onclick="printForm()">列印</button>
+    </div>
+
+    <!-- 新增：按鈕下方的製作標示 -->
+    <div class="credit-note">靜宜資管學生製作</div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const groups = ['relationship', 'grade', 'preparation', 'attitude', 'potential', 'recommendation'];
+            groups.forEach(group => {
+                const checkboxes = document.querySelectorAll(`input[name="${group}"]`);
+                checkboxes.forEach(checkbox => {
+                    checkbox.addEventListener('change', function() {
+                        if (this.checked) {
+                            checkboxes.forEach(cb => { if (cb !== this) cb.checked = false; });
+                        }
+                    });
+                });
+            });
+        });
+
+        function downloadPDF() {
+            const buttons = document.querySelector('.download-buttons');
+            const credit = document.querySelector('.credit-note');
+            buttons.style.display = 'none';
+            credit.style.display = 'none';  // 避免被列印出來
+            window.print();
+            buttons.style.display = 'block';
+            credit.style.display = 'block';
+        }
+        function printForm() {
+            const buttons = document.querySelector('.download-buttons');
+            const credit = document.querySelector('.credit-note');
+            buttons.style.display = 'none';
+            credit.style.display = 'none';  // 避免被列印出來
+            window.print();
+            buttons.style.display = 'block';
+            credit.style.display = 'block';
+        }
+
+        function saveFormData() {
+            const formData = {};
+            document.querySelectorAll('input[type="text"]').forEach(input => {
+                const key = input.name || input.id || `text_${input.offsetTop}_${input.offsetLeft}`;
+                formData[key] = input.value;
+            });
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                if (checkbox.name) {
+                    if (!formData[checkbox.name]) formData[checkbox.name] = [];
+                    if (checkbox.checked) formData[checkbox.name].push(checkbox.value);
+                }
+            });
+            const notes = document.getElementById('notes');
+            formData['notes_html'] = notes.innerHTML;
+            localStorage.setItem('recommendationForm', JSON.stringify(formData));
+        }
+        function loadFormData() {
+            try {
+                const formData = JSON.parse(localStorage.getItem('recommendationForm') || '{}');
+                Object.keys(formData).forEach(key => {
+                    const el = document.querySelector(`[name="${key}"], #${key}`);
+                    if (el && el.tagName === 'INPUT' && el.type === 'text') {
+                        el.value = formData[key];
+                    }
+                });
+                ['relationship','grade','preparation','attitude','potential','recommendation'].forEach(group => {
+                    (formData[group] || []).forEach(val => {
+                        const cb = document.querySelector(`input[name="${group}"][value="${val}"]`);
+                        if (cb) cb.checked = true;
+                    });
+                });
+                if (formData['notes_html']) {
+                    document.getElementById('notes').innerHTML = formData['notes_html'];
+                }
+            } catch(e) {
+                console.log('載入表單數據時發生錯誤:', e);
+            }
+        }
+        document.addEventListener('input', saveFormData);
+        document.addEventListener('change', saveFormData);
+        document.addEventListener('keyup', function(e) {
+            if (e.target && e.target.id === 'notes') saveFormData();
+        });
+        document.addEventListener('DOMContentLoaded', loadFormData);
+    </script>
+</body>
+</html>
